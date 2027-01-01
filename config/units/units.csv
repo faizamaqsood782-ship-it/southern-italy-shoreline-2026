@@ -1,0 +1,50 @@
+stem,region,province,uts,crs,municipalities,coast_km,width_km,height_km,tide_station,gauge_km
+s26_chieti,Abruzzo,Chieti,69,EPSG:32633,9,68.1,49.1,47.9,Ortona,0.0
+s26_pescara,Abruzzo,Pescara,68,EPSG:32633,3,13.7,14.8,15.6,Ortona,16.6
+s26_teramo,Abruzzo,Teramo,67,EPSG:32633,7,45.3,24.4,46.6,Ortona,29.5
+s26_matera,Basilicata,Matera,77,EPSG:32633,6,36.9,24.4,37.4,Taranto,31.4
+s26_potenza,Basilicata,Potenza,76,EPSG:32633,1,19.0,15.6,19.2,Palinuro,31.7
+s26_catanzaro,Calabria,Catanzaro,79,EPSG:32633,20,70.1,36.5,57.4,Crotone,27.3
+s26_catanzaro_lamezia_terme,Calabria,Catanzaro,79,EPSG:32633,5,31.5,17.1,32.3,Crotone,81.6
+s26_cosenza,Calabria,Cosenza,78,EPSG:32633,21,111.5,36.3,102.8,Palinuro,42.9
+s26_cosenza_corigliano_rossano,Calabria,Cosenza,78,EPSG:32633,15,110.6,52.8,76.0,Crotone,45.6
+s26_crotone,Calabria,Crotone,101,EPSG:32633,8,112.3,33.1,71.4,Crotone,0.1
+s26_reggio_calabria,Calabria,Reggio Calabria,280,EPSG:32633,37,205.6,88.9,71.7,Reggio Calabria,0.2
+s26_vibo_valentia,Calabria,Vibo Valentia,102,EPSG:32633,9,63.3,39.4,40.0,Messina,46.3
+s26_caserta,Campania,Caserta,61,EPSG:32633,4,43.1,28.2,42.3,Napoli,21.1
+s26_napoli,Campania,Napoli,263,EPSG:32633,25,192.5,59.2,46.4,Napoli,0.4
+s26_salerno,Campania,Salerno,65,EPSG:32633,31,187.2,109.4,82.2,Salerno,0.0
+s26_campobasso,Molise,Campobasso,70,EPSG:32633,4,37.5,35.8,22.0,Ortona,43.6
+s26_bari,Puglia,Bari,272,EPSG:32633,6,91.4,78.0,41.9,Bari,0.3
+s26_barletta_andria_trani,Puglia,Barletta-Andria-Trani,110,EPSG:32633,4,50.0,49.7,27.2,Bari,28.9
+s26_brindisi,Puglia,Brindisi,74,EPSG:32633,6,96.4,67.2,46.0,Taranto,44.9
+s26_foggia,Puglia,Foggia,71,EPSG:32633,14,170.5,94.4,64.2,Vieste,0.1
+s26_foggia_isole_tremiti,Puglia,Foggia,71,EPSG:32633,1,13.3,9.4,10.1,Vieste,60.7
+s26_foggia_isole_tremiti_2,Puglia,Foggia,71,EPSG:32633,1,1.7,6.7,6.4,Vieste,51.4
+s26_lecce,Puglia,Lecce,75,EPSG:32633,27,218.2,71.2,85.7,Otranto,0.0
+s26_taranto,Puglia,Taranto,73,EPSG:32633,11,113.3,82.5,30.2,Taranto,0.5
+s26_cagliari,Sardegna,Cagliari,318,EPSG:32632,12,185.0,82.3,81.0,Cagliari,0.3
+s26_gallura_nord_est_sardegna,Sardegna,Gallura Nord-Est Sardegna,113,EPSG:32632,12,451.5,88.3,78.6,Porto Torres,35.4
+s26_medio_campidano,Sardegna,Medio Campidano,117,EPSG:32632,1,50.3,16.6,41.8,Carloforte,34.0
+s26_nuoro,Sardegna,Nuoro,114,EPSG:32632,4,59.3,23.2,54.2,Porto Torres,115.4
+s26_ogliastra,Sardegna,Ogliastra,116,EPSG:32632,10,88.4,15.5,81.0,Cagliari,59.9
+s26_oristano,Sardegna,Oristano,115,EPSG:32632,12,132.8,31.2,83.0,Porto Torres,48.0
+s26_sassari,Sardegna,Sassari,312,EPSG:32632,8,253.5,62.6,85.3,Porto Torres,0.0
+s26_sulcis_iglesiente,Sardegna,Sulcis Iglesiente,119,EPSG:32632,13,231.1,60.5,71.2,Carloforte,0.0
+s26_agrigento,Sicilia,Agrigento,84,EPSG:32633,11,130.1,106.1,61.0,Palermo,71.4
+s26_agrigento_lampedusa_e_linosa,Sicilia,Agrigento,84,EPSG:32633,1,28.1,16.5,10.2,Lampedusa,0.1
+s26_agrigento_lampedusa_e_linosa_2,Sicilia,Agrigento,84,EPSG:32633,1,9.0,9.0,8.4,Lampedusa,45.9
+s26_agrigento_lampedusa_e_linosa_3,Sicilia,Agrigento,84,EPSG:32633,1,0.9,6.3,6.3,Lampedusa,25.8
+s26_caltanissetta,Sicilia,Caltanissetta,85,EPSG:32633,2,32.1,32.7,18.4,Catania,86.7
+s26_catania,Sicilia,Catania,287,EPSG:32633,7,62.1,21.3,55.8,Catania,0.0
+s26_messina,Sicilia,Messina,283,EPSG:32633,44,237.8,134.8,61.0,Messina,0.1
+s26_messina_lipari,Sicilia,Messina,283,EPSG:32633,4,99.5,45.8,56.1,Messina,52.8
+s26_messina_lipari_2,Sicilia,Messina,283,EPSG:32633,1,13.8,10.7,9.6,Messina,93.8
+s26_messina_lipari_3,Sicilia,Messina,283,EPSG:32633,1,8.2,8.4,8.7,Palermo,96.6
+s26_palermo,Sicilia,Palermo,282,EPSG:32633,20,160.3,111.9,34.9,Palermo,0.2
+s26_palermo_ustica,Sicilia,Palermo,282,EPSG:32633,1,11.6,10.2,9.3,Palermo,65.7
+s26_ragusa,Sicilia,Ragusa,88,EPSG:32633,8,81.9,65.0,41.3,Catania,86.7
+s26_siracusa,Sicilia,Siracusa,89,EPSG:32633,9,171.8,35.9,85.3,Catania,15.5
+s26_trapani,Sicilia,Trapani,81,EPSG:32633,15,231.1,68.1,75.8,Palermo,35.6
+s26_trapani_favignana,Sicilia,Trapani,81,EPSG:32633,1,18.8,11.5,11.5,Palermo,113.8
+s26_trapani_pantelleria,Sicilia,Trapani,81,EPSG:32633,1,38.0,17.4,17.9,Lampedusa,146.5

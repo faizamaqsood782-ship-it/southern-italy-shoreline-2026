@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+data/raw/
+data/processed/blocks/
+data/processed/composites*/
+outputs/
+*.aux
+*.log
+*.out
+.env
+*credentials*
+.DS_Store
+Thumbs.db

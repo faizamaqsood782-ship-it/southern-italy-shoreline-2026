@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx,booktabs,longtable,array,xcolor,float,caption,enumitem,tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
+\definecolor{linecol}{HTML}{257de0}
+\definecolor{gapcol}{HTML}{f47230}
+\definecolor{boxbg}{HTML}{eef5fd}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\newcommand{\keybox}[1]{\par\noindent\colorbox{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{4pt}#1\vspace{4pt}}}\par}
+
+\hypersetup{pdftitle={The 2026 shoreline of southern Italy, Sicily and Sardinia},pdfauthor={Faiza Hasin}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The 2026 shoreline of southern Italy, Sicily and Sardinia}\\[6pt]
+{\large Results from the Sentinel-2 satellite images of the whole year 2026}\\[10pt]
+Faiza Hasin --- DICATECh, Politecnico di Bari\\
+1 January 2027
+\end{center}
+
+\keybox{%
+\textbf{Key results}
+\begin{itemize}
+\item The 2026 shoreline was mapped along the whole coast of \textbf{8 regions}: Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria, Sicilia and Sardegna, including the smaller islands.
+\item About \textbf{7,000 km} of shoreline were drawn along \textbf{4,890 km} of official ISTAT coastline. The 2026 line is longer because it is more detailed and also follows river mouths, harbour piers and lagoon inlets.
+\item \textbf{99.2\,\%} of the ISTAT coastline has a 2026 shoreline within 250 m. Every region is between 98.4\,\% and 100\,\%.
+\item The line uses the \textbf{complete year 2026}. Each unit was made from 80--950 Sentinel-2 scenes, with the clouds masked out.
+\item At 350 checkpoints in Puglia, the median error of the method is \textbf{6 m on sandy coast}, 10 m on rocky coast and 8 m on artificial coast (mean: 7, 16 and 17 m). On sandy coast, 78\,\% of the points are within one pixel (10 m). The accuracy in the other regions has not been measured yet.
+\item The estimated uncertainty of each unit is \textbf{19--27 m}, from image positioning, line detection and tide.
+\item The shorelines, the code and the settings are available online (Section~\ref{sec:data}).
+\end{itemize}}
+
+\section{Purpose}
+
+This report presents the position of the shoreline in 2026 along the coasts of southern Italy, Sicily and Sardinia, mapped with one method from Sentinel-2 satellite images. It answers one question: \emph{where is the land--sea boundary in 2026?} The result is a single, uniform line for eight regions, ready for use in a geographic information system (GIS). It can serve as the reference for later studies of erosion and accretion; the report does not compare 2026 with earlier years.
+
+\section{Study area}
+
+The study area covers every coastal province of the eight regions (Figure~\ref{fig:overview}): 35 provinces and 4,890 km of coastline, as drawn in the ISTAT 2026 administrative boundaries \cite{istat}. To process this long coast, it was divided into \textbf{49 units}: one per coastal province, plus separate units for islands lying far from the mainland (for example Lampedusa, Pantelleria, Ustica, the Aeolian and Tremiti islands). The list of units is in Appendix~\ref{app:units}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig01_overview.pdf}
+\caption{The eight regions of the study (darker grey) and the 2026 shoreline mapped in this work (blue).}
+\label{fig:overview}
+\end{figure}
+
+\section{Data and method}
+
+\subsection{Satellite images}
+The Sentinel-2 Level-2A images of 2026 with less than 80\,\% cloud cover (10 m resolution, European Space Agency) were used through Google Earth Engine \cite{gee}. Clouds and cloud shadows were removed with the Cloud Score+ mask \cite{csp}. For each unit, the images were combined into one \textbf{annual median composite}: every pixel takes the middle value of all its cloud-free observations of the year. This removes waves, clouds and occasional floods, and gives the typical 2026 position of the coast. Each unit used between 80 and 950 images, from 1--8 January to 28--31 December 2026 (Appendix~\ref{app:units}).
+
+\subsection{From images to shoreline}
+The shoreline was extracted in six steps (Figure~\ref{fig:method}), with the Canny--Otsu method \cite{canny,otsu,donchyts}. Figure~\ref{fig:example} shows the same steps on a real beach:
+\begin{enumerate}
+\item \textbf{Images}: the 2026 Sentinel-2 scenes with less than 80\,\% cloud cover, with clouds masked.
+\item \textbf{Composite}: annual median of the green, red and near-infrared bands, only within 1.5 km of the coast.
+\item \textbf{Water index}: the NDWI \cite{ndwi}, which is high over water and low over land.
+\item \textbf{Threshold}: the value of NDWI that separates water from land is chosen automatically for each unit (Canny--Otsu), from the sharp edges found near the coast. It is never below 0: in 35 of the 49 units the automatic value was lower, so 0 was used; in the other 14 units it is between 0 and 0.10.
+\item \textbf{Land--sea map}: pixels above the threshold are water, with one check in the near infrared, where water is dark and sand is bright: bright pixels are never water, and very dark pixels always are. Only the open sea counts as sea, so lakes and wet fields inland are ignored. Islands are kept.
+\item \textbf{Shoreline}: the boundary between land and sea, traced with sub-pixel precision and kept within 1 km of the ISTAT coastline.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig02_method.pdf}
+\caption{The six steps from Sentinel-2 images to the 2026 shoreline.}
+\label{fig:method}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig06_example.png}
+\caption{The method on a real place: the beach of Lamezia Terme (Calabria). (a) Composite in false colour: vegetation is red, sand is grey. (b) Water index: the wet and grey sand has values close to those of water (white). (c) Values at the edges found in the whole unit; the automatic threshold falls below 0, so 0 is used. (d) In the near infrared, sand and sea are clearly different; the blue line marks reflectance 0.15. (e) Land--sea map. (f) Final shoreline.}
+\label{fig:example}
+\end{figure}
+
+\subsection{Settings for a long and varied coast}
+One fixed recipe does not work along 4,890 km of coast with large cities, volcanoes, lagoons and many islands. The settings in Table~\ref{tab:changes} were chosen after tests in all 49 units. The most important one is the near-infrared check. Without it, grey sand was classed as water, and the line ran behind some beaches instead of along the water (Figure~\ref{fig:nir}).
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.0cm}>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+Setting & Value & Why \\
+\midrule
+Edges used for the threshold & within 200 m of the coast; 1000 m in mainland Puglia & With a wider strip, the threshold was too low in cities and on volcanic coasts (Napoli, Catania, Gela). In Puglia, 1000 m was more accurate at the checkpoints. \\[3pt]
+Lowest threshold & NDWI = 0 & Below 0, sand and dark land can be classed as water. \\[3pt]
+Near-infrared check & never water above reflectance 0.15; always water below 0.04 & Without it, the line ran 40--80 m behind the water's edge on some wide grey beaches, and very dark water in harbours and lagoons was classed as land. \\[3pt]
+Sea & water bodies $\geq$ 1 km$^2$ mostly outside ISTAT land & Keeps the sea around islands; leaves out lakes and wet fields. \\[3pt]
+Land & bodies $\geq$ 0.1 km$^2$; islets $\geq$ 0.02 km$^2$ on ISTAT land & Keeps islands and islets (Capri, Ischia, La Maddalena, Tremiti, Lampione); leaves out boats and most detached breakwaters. \\[3pt]
+Line & pieces $\geq$ 200 m, within 1 km of the ISTAT coast; at least 3 cloud-free views & Leaves out small false pieces. \\
+\bottomrule
+\end{tabularx}
+\caption{Main settings and the reason for each.}
+\label{tab:changes}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig07_nir_check.png}
+\caption{Effect of the near-infrared check and of the lowest threshold on four wide grey beaches. Yellow: final 2026 shoreline, at the water's edge. Light blue dashes: the line without these two settings, at the back of the beach. These are among the places with the largest difference.}
+\label{fig:nir}
+\end{figure}
+
+\subsection{Uncertainty}
+For each unit, the position uncertainty combines three sources: the georeferencing of Sentinel-2 (11 m), the detection of the line (12 m, the spread measured at checkpoints in Puglia) and the tide. The tide term is the daily tidal range at the nearest ISPRA tide gauge \cite{ispra} (95th percentile, 0.20--0.43 m) divided by an assumed beach slope of 2\,\%. The three terms are combined as the square root of the sum of squares. The result is 19--27 m.
+
+\subsection{Accuracy at the checkpoints}
+The method was tested at 350 checkpoints on the coast of Puglia: points on the waterline digitised on orthophotos with 20 cm pixels \cite{agea}. The test used Sentinel-2 composites of 2019 (2018 for Taranto), the closest in time to the orthophotos. Table~\ref{tab:accuracy} and Figure~\ref{fig:accuracy} give the results.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Coast type & Points & Mean error & Median error & Within 10 m & Within 20 m & Mean shift \\
+ & & (m) & (m) & (\%) & (\%) & seaward (m) \\
+\midrule
+Sandy & 139 & 7.3 & \textbf{5.7} & 78 & 96 & 5.0 \\
+Rocky & 150 & 16.3 & \textbf{10.2} & 49 & 79 & 15.0 \\
+Artificial & 58 & 17.1 & \textbf{8.3} & 62 & 83 & 16.0 \\
+\midrule
+All & 347 & 12.9 & \textbf{8.0} & 63 & 86 & 11.2 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy at the checkpoints in Puglia (absolute errors). At 3 of the 350 points no line crosses the measuring transect. A positive shift means that the line lies on the sea side of the orthophoto waterline.}
+\label{tab:accuracy}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig08_accuracy.pdf}
+\caption{Errors at the 347 checkpoints. (a) Each point is one checkpoint; the box holds the middle half of the errors and the thick line is the median. (b) Share of checkpoints with an error smaller than the value on the horizontal axis.}
+\label{fig:accuracy}
+\end{figure}
+
+On rocky and artificial coast, the mean is much higher than the median because of a few large errors: 10 checkpoints are more than 60 m from the line. The near-infrared check and the lowest threshold make the mean error in Puglia 0.5 m larger (12.9 m instead of 12.3 m), but they correct errors of 40--80 m on beaches in other regions. The checkpoints also helped to choose the settings, so this is not a fully independent test.
+
+\section{Results}
+
+\subsection{Overview}
+Table~\ref{tab:regions} and Figures~\ref{fig:coverage}--\ref{fig:lengths} summarise the results by region. The \emph{coverage} is the share of the ISTAT coastline that has a 2026 shoreline within 250 m: it shows where the method found the coast, not how accurate the line is. The total is 6,999 km. Stretches drawn by two neighbouring units at province borders were removed.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Region & Units & ISTAT coast & 2026 line & Coverage & Images & Uncertainty \\
+ & & (km) & (km) & (\%) & per unit & (m) \\
+\midrule
+\csname @@input\endcsname tables/regions.tex 
+\bottomrule
+\end{tabular}
+\caption{Results by region. Coverage = share of the ISTAT coastline with a 2026 shoreline within 250 m. Images = number of Sentinel-2 scenes (less than 80\,\% cloud cover, clouds masked) in the 2026 composite of each unit.}
+\label{tab:regions}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig03_coverage.pdf}
+\caption{Share of the ISTAT coastline with a 2026 shoreline within 250 m, by region.}
+\label{fig:coverage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig04_lengths.pdf}
+\caption{Length of the ISTAT coastline (grey) and of the 2026 shoreline mapped in this work (blue), by region. The 2026 line is longer because it is more detailed than the generalised ISTAT coastline and also follows river mouths, harbour piers and lagoon inlets.}
+\label{fig:lengths}
+\end{figure}
+
+\subsection{Number of cloud-free views}
+Figure~\ref{fig:views} shows how many cloud-free views were available along the coast in 2026. The median is 133 and the minimum is 27, far above the 3 views required by the method. The annual composite is therefore well supported everywhere, also on the islands.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.56\linewidth,trim=0 36 0 22,clip]{figures/fig09_clear_views.png}
+\caption{Number of cloud-free Sentinel-2 views in 2026, every 250 m along the ISTAT coastline. Where image tiles overlap, the same satellite pass is counted more than once; this explains part of the high values.}
+\label{fig:views}
+\end{figure}
+
+\subsection{Region by region}
+Figures~\ref{fig:r1}--\ref{fig:r8} show the 2026 shoreline of each region in \textcolor{linecol}{\textbf{blue}}. Stretches of ISTAT coastline without a 2026 line are shown in \textcolor{gapcol}{\textbf{orange}}; at this scale most of them are too small to see.
+
+\newcommand{\regionfig}[3]{%
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.68\linewidth]{figures/#1}
+\caption{#2}
+\label{#3}
+\end{figure}}
+
+\textbf{Abruzzo} (Figure~\ref{fig:r1}). 3 units, 127 km of coast, 100\,\% coverage. A mostly sandy coast with river mouths and harbours (Pescara, Ortona).
+
+\textbf{Molise} (Figure~\ref{fig:r2}). 1 unit, 38 km of coast, 100\,\% coverage. Sandy, with the port of Termoli.
+
+\textbf{Puglia} (Figure~\ref{fig:r3}). 8 units, 755 km of coast, 99.0\,\% coverage. The Tremiti islands are included. The main gaps are the long industrial pier of Manfredonia (about 3 km of ISTAT line) and rocks off Brindisi.
+
+\textbf{Basilicata} (Figure~\ref{fig:r4}). 2 units, 56 km of coast, 99.0\,\% coverage: the Ionian sandy coast of Metaponto and the rocky Tyrrhenian coast of Maratea.
+
+\textbf{Calabria} (Figure~\ref{fig:r5}). 7 units, 705 km of coast, almost 100\,\% coverage on both the Tyrrhenian and the Ionian side.
+
+\textbf{Campania} (Figure~\ref{fig:r6}). 3 units, 423 km of coast, 99.6\,\% coverage. Ischia, Procida, Capri, Nisida and Vivara are included. In the port of Napoli the line follows the quays and breakwaters (Figure~\ref{fig:closeups}e).
+
+\textbf{Sicilia} (Figure~\ref{fig:r7}). 17 units, 1,335 km of coast, 99.5\,\% coverage. All the smaller islands are included (Aeolian, Egadi, Ustica, Pantelleria, Lampedusa, Linosa, Lampione). Near Trapani, about 60 km of line run through salt pans and a shallow lagoon, and are marked ``check'' (Figure~\ref{fig:closeups}f).
+
+\textbf{Sardegna} (Figure~\ref{fig:r8}). 8 units, 1,452 km of coast, 98.4\,\% coverage. The 23 km without a line are mostly many small rocks and islets, for example around La Maddalena, and the long industrial piers near Sarroch (Cagliari).
+
+\regionfig{fig_region_01_abruzzo.pdf}{Abruzzo: 2026 shoreline (blue).}{fig:r1}
+\regionfig{fig_region_02_molise.pdf}{Molise: 2026 shoreline (blue).}{fig:r2}
+\regionfig{fig_region_03_puglia.pdf}{Puglia: 2026 shoreline (blue) and coast without a 2026 line (orange).}{fig:r3}
+\regionfig{fig_region_04_basilicata.pdf}{Basilicata: 2026 shoreline (blue). The Ionian coast (east) and the Tyrrhenian coast at Maratea (west).}{fig:r4}
+\regionfig{fig_region_05_calabria.pdf}{Calabria: 2026 shoreline (blue) and coast without a 2026 line (orange).}{fig:r5}
+\regionfig{fig_region_06_campania.pdf}{Campania: 2026 shoreline (blue) and coast without a 2026 line (orange).}{fig:r6}
+\regionfig{fig_region_07_sicilia.pdf}{Sicilia and its smaller islands: 2026 shoreline (blue) and coast without a 2026 line (orange).}{fig:r7}
+\regionfig{fig_region_08_sardegna.pdf}{Sardegna: 2026 shoreline (blue) and coast without a 2026 line (orange).}{fig:r8}
+
+\clearpage
+\subsection{Close-up examples}
+Figure~\ref{fig:closeups} shows different types of coast, and Figures~\ref{fig:regA}--\ref{fig:regB} show one place in each region, over the 2026 composite. The images are in false colour: vegetation looks red, bare soil and buildings look grey or pink, and the sea looks dark blue. The line follows the water's edge on wide beaches, rocky coasts, high cliffs, dark volcanic coasts, small islands, river mouths and ports. Panel (f) of Figure~\ref{fig:closeups} shows the main limitation, the salt pans near Trapani.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.93\linewidth]{figures/fig05_closeups.png}
+\caption{Close-ups of the 2026 shoreline (yellow) and the ISTAT coastline (white dashes) over the 2026 Sentinel-2 composite (false colour). (a)--(e) Typical results. (f) In the salt pans near Trapani the line follows the walls of the basins, not the open-sea shoreline; these stretches (pink) are marked ``check'' in the files.}
+\label{fig:closeups}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig10a_regions.png}
+\caption{One place in each region (1): 2026 shoreline (yellow) and ISTAT coastline (white dashes). (a) Pescara. (b) Termoli. (c) Tremiti islands. (d) Metaponto, where the line also follows the lower course of a river. Small detached breakwaters (a, b) are not mapped.}
+\label{fig:regA}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig10b_regions.png}
+\caption{One place in each region (2): 2026 shoreline (yellow) and ISTAT coastline (white dashes). (e) Crotone. (f) Capri. (g) Stromboli. (h) La Maddalena. The ISTAT line is generalised, so it cuts across bays and headlands.}
+\label{fig:regB}
+\end{figure}
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Accuracy measured only in Puglia.} All 350 checkpoints are in Puglia. The line was also checked by eye on the images in all regions, at 132 random places, at the 48 places where the line is most complex, and at the known difficult ones. This finds large mistakes, but it does not measure the error in metres, especially on high cliffs and volcanic coasts.
+\item \textbf{Seaward shift.} At the checkpoints the line lies on average 5 m (sandy) to 16 m (artificial) on the sea side of the orthophoto waterline (median: 4 to 10 m). This matters when the line is compared with other sources.
+\item \textbf{Salt pans and lagoons.} About 60 km of line near Trapani cross salt pans and a shallow lagoon, and often do not show the open-sea shoreline. These stretches have the value ``check'' in the field \texttt{quality} and the reason in the field \texttt{note}.
+\item \textbf{Extra lines.} The line also follows river banks, harbour piers and lagoon inlets within 1 km of the coast. These parts are real land--water boundaries, but they are not the open-sea shoreline. They should be removed before measuring shoreline change.
+\item \textbf{Small features.} Islets smaller than 0.02 km$^2$, many rocks around Sardinia, some thin piers and most detached breakwaters are not mapped.
+\item \textbf{Tide.} The images are taken at different tide levels. The median composite reduces this effect, and the uncertainty includes the tidal range at the nearest ISPRA gauge, chosen by straight-line distance.
+\end{itemize}
+
+\section{Data and code}
+\label{sec:data}
+The shorelines, the code, the settings of every unit and this report are in one public repository:
+
+\begin{center}
+\url{https://github.com/faizamaqsood782-ship-it/southern-italy-shoreline-2026}
+\end{center}
+
+The satellite composites (2.3 GB) are not included, but the code rebuilds them from the public Sentinel-2 archive. The shoreline files are in the folder \texttt{results/}:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\footnotesize}p{7.2cm}X}
+\toprule
+File & Content \\
+\midrule
+\texttt{shorelines\_2026\_southern\_italy.gpkg} & All 49 units in one GeoPackage (WGS 84), for QGIS or ArcGIS. \\
+\texttt{shapefile/} & The same as a Shapefile (shorter field names). \\
+\texttt{\{Region\}/\{region\}\_shoreline\_2026.gpkg} & The units of one region, in its UTM zone (32N for Sardegna, 33N for the others). \\
+\texttt{\{Region\}/\{region\}\_shoreline\_2026.kml} & The same, for Google Earth. Each line shows its images, dates and uncertainty. \\
+\texttt{\{Region\}/\{region\}\_shoreline\_2026.png} & Quick-look map of the region. \\
+\texttt{summary\_by\_unit.csv},\newline\texttt{summary\_by\_region.csv} & The numbers of Table~\ref{tab:regions} and Appendix~\ref{app:units}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each line carries these main attributes: unit, region, province, images used (first and last date, number of scenes), threshold, tide gauge, tidal range, uncertainty, ISTAT coast length, shoreline length, coverage, and quality (``ok'' or ``check'') with a note.
+
+\section{Possible developments}
+\begin{enumerate}
+\item \textbf{Accuracy outside Puglia}: new checkpoints on recent orthophotos, for each coast type (sandy, rocky, cliff, volcanic, port).
+\item \textbf{Open-sea shoreline}: separate it from river banks, harbour piers and lagoon inlets.
+\item \textbf{Shoreline change}: compare the 2026 line with earlier shorelines to find the eroding and accreting stretches.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{istat} ISTAT (2026). \emph{Confini delle unit\`a amministrative a fini statistici al 1 gennaio 2026}, generalised version. Istituto Nazionale di Statistica, Rome.
+\bibitem{gee} Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. \emph{Remote Sensing of Environment}, 202, 18--27. \url{https://doi.org/10.1016/j.rse.2017.06.031}
+\bibitem{csp} Pasquarella, V.\,J., Brown, C.\,F., Czerwinski, W., Rucklidge, W.\,J. (2023). Comprehensive quality assessment of optical satellite imagery using weakly supervised video learning. \emph{Proc.\ IEEE/CVF CVPR Workshops}, 2125--2135. \url{https://doi.org/10.1109/CVPRW59228.2023.00206}
+\bibitem{canny} Canny, J. (1986). A computational approach to edge detection. \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 8(6), 679--698. \url{https://doi.org/10.1109/TPAMI.1986.4767851}
+\bibitem{otsu} Otsu, N. (1979). A threshold selection method from gray-level histograms. \emph{IEEE Transactions on Systems, Man, and Cybernetics}, 9(1), 62--66. \url{https://doi.org/10.1109/TSMC.1979.4310076}
+\bibitem{donchyts} Donchyts, G., Schellekens, J., Winsemius, H., Eisemann, E., van de Giesen, N. (2016). A 30 m resolution surface water mask including estimation of positional and thematic differences using Landsat 8, SRTM and OpenStreetMap: a case study in the Murray--Darling Basin, Australia. \emph{Remote Sensing}, 8(5), 386. \url{https://doi.org/10.3390/rs8050386}
+\bibitem{ndwi} McFeeters, S.\,K. (1996). The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features. \emph{International Journal of Remote Sensing}, 17(7), 1425--1432. \url{https://doi.org/10.1080/01431169608948714}
+\bibitem{ispra} ISPRA (2014). \emph{Rete Mareografica Nazionale: harmonic tidal constituents, 2001--2014}. Istituto Superiore per la Protezione e la Ricerca Ambientale, Rome.
+\bibitem{agea} AGEA and Regione Puglia. \emph{Ortofoto digitali a colori, risoluzione 20 cm, volo 2019}. SIT Puglia, Bari.
+\end{thebibliography}
+
+{\small This report contains modified Copernicus Sentinel data (2018, 2019 and 2026).}
+
+\clearpage
+\appendix
+\section{Results by unit}
+\label{app:units}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.93}
+\begin{longtable}{>{\raggedright}p{1.5cm}>{\raggedright}p{5.05cm}rrrlrrrr}
+\toprule
+Region & Unit & Images & Last & Thresh. & Tide gauge & Unc. & ISTAT & 2026 & Cover. \\
+ & & & image & (NDWI) & & (m) & (km) & (km) & (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\csname @@input\endcsname tables/units.tex 
+\end{longtable}}
+\emph{Last image}: day of December 2026 of the last image in the composite. \emph{Thresh.}: NDWI value separating water from land, chosen automatically and never below 0. \emph{Unc.}: estimated position uncertainty. \emph{Cover.}: share of the ISTAT coastline with a 2026 shoreline within 250 m. The 2026 length includes the stretches marked ``check''.
+
+\end{document}
