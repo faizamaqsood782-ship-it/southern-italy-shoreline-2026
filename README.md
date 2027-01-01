@@ -77,7 +77,7 @@ Units and settings are in `config/units/`. They were made with `scripts/setup_un
 
 ## Sources
 
-Contains modified Copernicus Sentinel data (2018, 2019, 2026). Administrative boundaries: ISTAT, 2026. Tidal constituents: ISPRA, Rete Mareografica
+Contains modified Copernicus Sentinel data: 2026 for the shoreline; 2018 and 2019 only for the accuracy test in Puglia. Administrative boundaries: ISTAT, 2026. Tidal constituents: ISPRA, Rete Mareografica
 Nazionale. Orthophotos: AGEA and Regione Puglia, 2019. Full references are in the report.
 
 ## Author and licence

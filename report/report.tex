@@ -115,7 +115,7 @@ Line & pieces $\geq$ 200 m, within 1 km of the ISTAT coast; at least 3 cloud-fre
 For each unit, the position uncertainty combines three sources: the georeferencing of Sentinel-2 (11 m), the detection of the line (12 m, the spread measured at checkpoints in Puglia) and the tide. The tide term is the daily tidal range at the nearest ISPRA tide gauge \cite{ispra} (95th percentile, 0.20--0.43 m) divided by an assumed beach slope of 2\,\%. The three terms are combined as the square root of the sum of squares. The result is 19--27 m.
 
 \subsection{Accuracy at the checkpoints}
-The method was tested at 350 checkpoints on the coast of Puglia: points on the waterline digitised on orthophotos with 20 cm pixels \cite{agea}. The test used Sentinel-2 composites of 2019 (2018 for Taranto), the closest in time to the orthophotos. Table~\ref{tab:accuracy} and Figure~\ref{fig:accuracy} give the results.
+The method was tested at 350 checkpoints on the coast of Puglia: points on the waterline digitised on orthophotos with 20 cm pixels \cite{agea}. The test used Sentinel-2 composites of 2019 (2018 for Taranto), the closest in time to the orthophotos. These older images were used only for this test; the 2026 shoreline uses only images of 2026. Table~\ref{tab:accuracy} and Figure~\ref{fig:accuracy} give the results.
 
 \begin{table}[H]
 \centering\small
@@ -306,7 +306,7 @@ Each line carries these main attributes: unit, region, province, images used (fi
 \bibitem{agea} AGEA and Regione Puglia. \emph{Ortofoto digitali a colori, risoluzione 20 cm, volo 2019}. SIT Puglia, Bari.
 \end{thebibliography}
 
-{\small This report contains modified Copernicus Sentinel data (2018, 2019 and 2026).}
+{\small This report contains modified Copernicus Sentinel data: 2026 for the shoreline; 2018 and 2019 only for the accuracy test in Puglia (Section 3.5).}
 
 \clearpage
 \appendix
